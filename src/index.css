@@ -1,0 +1,478 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  user-select: none;
+}
+
+body {
+  background-color: rgb(15, 15, 20);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+
+}
+
+.loading .spinner {
+  height: 50px;
+  width: 50px;
+  border: 3px solid rgb(42, 42, 42);
+  border-top: 3px solid rgb(223, 223, 223);
+  border-radius: 50%;
+  animation: spin 01s linear infinite;
+}
+
+.loading>p {
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-transform: capitalize;
+
+}
+
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+    /* deg को bracket के अंदर */
+  }
+
+  100% {
+    transform: rotate(360deg);
+    /* deg को bracket के अंदर */
+  }
+}
+
+.Nav {
+  height: 150px;
+  padding: 20px auto;
+  background-color: rgba(15, 15, 20, 0.24);
+  backdrop-filter: blur(15px);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-bottom: 1px solid grey;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.title{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.title>img{
+  height: 50px ;
+  width: 50px;
+  border: none;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  margin-right: 5px;
+  margin-top: 12px;
+}
+
+
+.title>h2 {
+  color: rgb(160, 204, 214);
+  font-weight: 700;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  font-size: 2.5rem;
+}
+
+.title>h2>span{
+  color: rgb(152, 236, 255);
+}
+
+.left>p {
+  color: rgb(177, 177, 177);
+}
+
+input {
+  padding: 12px 100px 12px 12px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.1); /* semi-transparent */
+  backdrop-filter: blur(20px);           /* blur effect */
+  border: 1px solid gray;
+  color: white;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    /* text-align: left !important; */
+
+
+}
+
+
+.crypto-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  /* flex-direction: column; */
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding:30px 40px;
+  /* padding-top: 10px; */
+
+}
+
+
+.crypto-container.grid{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.crypto-container.list {
+    width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card.list{
+ width:100%;
+  margin: 0 auto;
+  padding: 20px;
+  border-radius: 22px;
+  border: 2px solid rgb(153, 153, 153);
+  transition: 0.4s all ease;
+  text-decoration: none;
+}
+
+.card.grid{
+  width: 350px;
+    margin: 0 auto;
+  padding: 20px;
+  border-radius: 22px;
+  border: 2px solid rgb(153, 153, 153);
+  transition: 0.4s all ease;
+    user-select: none;
+
+
+}
+
+
+.card .upper{
+  display: flex;
+ align-items: flex-start;
+ gap: 10px;
+}
+
+.card .upper .image img{
+  height: 50px;
+  width: 50px;
+}
+
+.card .upper .description{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+}
+
+.card .upper .description h3{
+color: white;
+font-weight: 700;
+}
+
+.card .upper .description h4{
+text-transform: uppercase;
+color: gray;
+font-weight: 500;
+}
+
+.card .upper .description .rank{
+  padding: 1px 8px;
+  border-radius: 14px;
+  background-color: rgb(187, 238, 252);
+}
+
+.card .upper .description .rank h3{
+  color: black;
+}
+
+.card .middle{
+  width: fit-content;
+}
+
+.card .middle .cur-price{
+  font-size: 42px;
+  color: white;
+  font-weight: 600;
+
+}
+
+.card .middle .chng-percentage{
+  width: fit-content;
+  padding: 4px;
+  border-radius:50px;
+  /* background-color: rgba(17, 255, 0, 0.222); */
+  backdrop-filter: blur(40px);
+
+
+  
+}
+.card .middle .chng-percentage .positive{
+  background-color: rgba(17, 255, 0, 0.222);
+  border: 0.8px solid rgb(0, 139, 12);
+    width: fit-content;
+  padding: 4px;
+  border-radius:12px;
+  /* background-color: rgba(17, 255, 0, 0.222); */
+  backdrop-filter: blur(40px);
+
+}
+.card .middle .chng-percentage .negative{
+background-color: rgba(255, 0, 0, 0.249);
+border: 1px solid rgb(124, 0, 25);
+  width: fit-content;
+  padding: 4px;
+  border-radius:50px;
+  /* background-color: rgba(17, 255, 0, 0.222); */
+  backdrop-filter: blur(40px);
+}
+
+
+
+.bottom{
+  border-top: 1px solid gray;
+  padding-top: 4px;
+  width: 100%;
+  justify-content: space-between;
+  display: flex;
+}
+
+.card .bottom .left{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.card .bottom .right{
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+
+.card .bottom  h3{
+  color: white;
+  font-size: 18px;
+}
+
+.card .bottom  p{
+    color:gray;
+  font-size: 14px;
+
+}
+
+.card:hover{
+  transform: scale(1.02);
+  /* border:1px solid white; */
+
+}
+
+
+
+
+.controls{
+  width: 100%;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.controls .view-ctrl{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap:10px;
+}
+
+.controls .view-ctrl button {
+    padding:10px 25px;
+    background-color: rgba(255, 166, 0, 0.301);
+    border-radius: 14px;
+    border: none;
+    color: white;
+    backdrop-filter: blur(22px);
+
+}
+.controls .view-ctrl button:active{
+  scale: 0.95;
+}
+
+
+
+.controls .view-ctrl button.active{
+
+    padding:10px 25px;  
+      border-radius: 14px;
+      
+
+  background-color: rgb(255, 120, 53);
+
+}
+
+
+.filter label{
+  color: white;
+  font-weight: 400;
+}
+
+.filter select {
+  padding: 6px 8px;
+  background-color: rgba(13, 12, 22, 0.9);
+  color: white;
+  border: 1px solid #5f5f5f;
+  border-radius: 5px;
+}
+
+.crypto-details-container{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* align-items: center; */
+  /* justify-content: center; */
+  padding:30px 40px;
+  background-color: rgba(0, 255, 255, 0);
+  
+  
+}
+
+
+.crypto-details-container .desc{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(67, 67, 67, 0.838);
+
+}
+
+
+.crypto-details-container .desc .right{
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+
+.crypto-details-container .desc .right .image img{
+  height: 50px;
+  width: 50px;
+}
+.crypto-details-container .desc .right .right-description{
+    display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+
+}
+.crypto-details-container .desc .right .right-desc h3{
+  color: white;
+font-weight: 700;
+font-size: 2rem;
+}
+
+
+.crypto-details-container .desc .right .right-desc h4{
+text-transform: uppercase;
+color: gray;
+font-weight: 500;
+}
+
+.crypto-details-container .desc .left .rank{
+  padding: 4px 12px;
+  border-radius: 20px;
+  background-color: rgb(187, 238, 252);
+
+}
+
+.crypto-details-container .desc .left .rank h3{
+  color: black;
+  font-size: 1.4rem;
+  
+}
+
+
+.crypto-details-container .box{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 10px 20px;
+  gap: 3rem;
+  border-radius: 12px;
+  border: 2px solid rgb(85, 85, 85);
+  background-color: rgba(48, 48, 48, 0.268);
+  backdrop-filter: blur(20px);
+}
+
+.crypto-details-container .box .cur-price{
+  font-size: 42px;
+  color: white;
+  font-weight: 600;
+
+}
+
+.crypto-details-container .box .chng-percentage{
+  width: fit-content;
+  border-radius:50px;
+  /* background-color: rgba(17, 255, 0, 0.222); */
+  backdrop-filter: blur(40px);
+
+
+  
+}
+.crypto-details-container .box .chng-percentage .positive{
+  background-color: rgba(17, 255, 0, 0.222);
+  border: 0.8px solid rgb(0, 139, 12);
+    width: fit-content;
+  padding: 10px 12px;
+  border-radius:12px;
+  /* background-color: rgba(17, 255, 0, 0.222); */
+  backdrop-filter: blur(40px);
+
+}
+.crypto-details-container .box .chng-percentage .negative{
+background-color: rgba(255, 0, 0, 0.249);
+border: 1px solid rgb(124, 0, 25);
+  width: fit-content;
+  padding: 10px 12px;
+  border-radius:12px;
+  /* background-color: rgba(17, 255, 0, 0.222); */
+  backdrop-filter: blur(40px);
+}
+
+.crypto-details-container .box .price-range p{
+  color: rgb(199, 199, 199);
+  font-weight: 500;
+}
+
+.Chart{
+  height: 500px;
+  width:100%;
+  padding: 10px 20px;
+}
